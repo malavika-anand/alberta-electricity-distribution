@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Technical FAQ - Alberta Electricity Rate Burden Analysis</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <h1>Alberta Electricity Rate Burden Analysis</h1>
+        <p>Understanding Distribution Rate Equity Across 415 Communities</p>
+        <p class="subtitle">A comprehensive analysis of electricity delivery costs and their impact on households</p>
+    </header>
+
+    <!-- Navigation -->
+    <nav>
+        <button class="hamburger" id="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <ul class="nav-menu" id="navMenu">
+            <li><a href="index.html" class="nav-link">Home</a></li>
+            <li><a href="executive-summary.html" class="nav-link">Executive Summary</a></li>
+            <li><a href="whats-driving-burden.html" class="nav-link">What's Driving Burden</a></li>
+            <li><a href="affected-communities.html" class="nav-link">Affected Communities</a></li>
+            <li><a href="detailed-analysis.html" class="nav-link">Detailed Analysis</a></li>
+            <li><a href="technical-faq.html" class="nav-link active">Technical FAQ</a></li>
+            <li><a href="resources.html" class="nav-link">Resources</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+
+        <div class="card">
+            <h2>Technical Terms Explained</h2>
+            <p style="margin-bottom: 2rem; color: #666; font-size: 0.95rem;">This section translates technical terminology into plain language. Click any question to expand the answer.</p>
+
+            <!-- FAQ Item 1 -->
+            <div class="expandable">
+                <div class="expandable-header">What does "pp" or "percentage points" mean?</div>
+                <div class="expandable-content">
+                    <p>Percentage points (pp) are units of measurement for percentages. If burden is 0.74% and increases by 0.56 percentage points, it becomes 1.30%. It's different from saying "56% increase"—which would take 0.74% and increase it to 1.15% (0.74% × 1.56). Percentage points measure the actual difference between two percentages, not a percentage change.</p>
+                    <p><strong>Example:</strong> If rural burden is 1.30% and urban is 0.74%, the difference is 0.56 percentage points. If we instead said "the difference is 76% higher," that would be misleading—percentage points tell us the actual gap in a more straightforward way.</p>
+                    <p><strong>Why we use this:</strong> Clearer communication about specific differences. When discussing burden as a percentage of income, percentage points is the right unit.</p>
+                </div>
+            </div>
+
+            <!-- FAQ Item 2 -->
+            <div class="expandable">
+                <div class="expandable-header">What does "R²" or "R-squared" mean?</div>
+                <div class="expandable-content">
+                    <p>R² (R-squared) is a measure of how well our statistical model explains the variation in what we're measuring. It ranges from 0% (the model explains nothing) to 100% (the model explains everything perfectly). An R² of 66% means our four factors (rural, Indigenous, income, density) explain 66% of the differences in burden rates across the 415 communities.</p>
+                    <p><strong>What about the remaining 34%?</strong> That 34% is likely explained by factors we haven't measured—possibly specific utility company rate structures, historical service territory decisions, local infrastructure conditions, or other variations not captured in our four main variables.</p>
+                    <p><strong>Is 66% good?</strong> Yes, very good. In social science and policy analysis, achieving 60-70% explanation is considered excellent. Real-world variation rarely follows perfect patterns, so some portion always remains unexplained.</p>
+                    <p><strong>Think of it this way:</strong> If you're trying to predict someone's age from their salary, you'd explain some variation (older people tend to earn more) but not all (age and salary don't perfectly correlate). R² tells you how much of that relationship you've explained.</p>
+                </div>
+            </div>
+
+            <!-- FAQ Item 3 -->
+            <div class="expandable">
+                <div class="expandable-header">What does "statistically significant" mean?</div>
+                <div class="expandable-content">
+                    <p>Statistically significant means we can be confident that a result is real and not due to random chance. When we say something is significant at "99.9% confidence" (written as p &lt; 0.001), we mean there is less than a 0.1% probability that the result occurred randomly.</p>
+                    <p><strong>Why does this matter?</strong> When analyzing real data, there's always some random variation. Statistical significance tells us whether what we found is large enough and consistent enough that we can trust it's describing a real pattern, not just noise in the data.</p>
+                    <p><strong>Analogy:</strong> If you flip a coin 10 times and get 8 heads, that's not statistically significant (likely just random chance). But if you flip it 1,000 times and get 800 heads, that's highly significant (something is off with the coin). Same principle applies to our analysis.</p>
+                    <p><strong>Our results:</strong> All our main findings (rural effect, Indigenous effect, income effect) are significant at the 99.9% level. This is extremely strong evidence that these patterns are real, not accidents of random variation.</p>
+                </div>
+            </div>
+
+            <!-- FAQ Item 4 -->
+            <div class="expandable">
+                <div class="expandable-header">What is regression analysis?</div>
+                <div class="expandable-content">
+                    <p>Regression analysis is a statistical method that measures relationships between variables. In our case, it answers questions like: "If rural status is the only thing that differs between two communities, how much different would their burden rates be?"</p>
+                    <p><strong>How it works:</strong> The method finds the best-fit line or curve through data points and measures how much a variable changes when another variable changes, while holding other factors constant.</p>
+                    <p><strong>Why we used it:</strong> Rural communities are also more likely to be Indigenous, to be poorer, and to have lower density. We needed a way to separate these effects—to measure rural burden while removing the effect of income differences, for example. Regression lets us do that mathematically.</p>
+                    <p><strong>Think of it this way:</strong> Imagine comparing two communities identical in every way except one is rural and one is urban. Regression estimates what the burden difference would be in that scenario. That's the "rural effect."</p>
+                </div>
+            </div>
+
+            <!-- FAQ Item 5 -->
+            <div class="expandable">
+                <div class="expandable-header">What is a "coefficient" in a regression model?</div>
+                <div class="expandable-content">
+                    <p>A coefficient is a number that tells us how much the dependent variable (what we're measuring) changes when an independent variable (a factor) changes, while holding other factors constant.</p>
+                    <p><strong>Example 1 - Rural coefficient of 0.30:</strong> If we compare two identical communities that differ only in rural status, the rural one will have a burden rate 0.30 percentage points higher.</p>
+                    <p><strong>Example 2 - Income coefficient of -0.015:</strong> For every additional $10,000 in household income, burden decreases by 0.015 percentage points. The negative sign indicates the relationship goes in the opposite direction (more income = less burden).</p>
+                    <p><strong>Example 3 - Real numbers:</strong> At $50,000 income, a community's calculated burden might be 1.30%. At $60,000 (10k more), using the income coefficient, it becomes 1.285% (0.015 lower).</p>
+                    <p><strong>Think of it this way:</strong> Coefficients are like prices—they tell you what happens when you "buy" a unit of a variable. Rural costs 0.30 percentage points in burden.</p>
+                </div>
+            </div>
+
+            <!-- FAQ Item 6 -->
+            <div class="expandable">
+                <div class="expandable-header">What does "controlling for" a variable mean?</div>
+                <div class="expandable-content">
+                    <p>Controlling for a variable means accounting for its effect mathematically, so it doesn't confuse our results. When we "control for income," we're essentially saying: "Measure the rural effect assuming everyone had the same income."</p>
+                    <p><strong>Why we did this:</strong> Rural communities tend to be poorer on average. If we didn't control for income, we wouldn't know if burden differences were due to rural location or income differences. By controlling for income, we isolate the pure effect of rural status.</p>
+                    <p><strong>Analogy:</strong> If you're testing whether a new diet makes people lose weight, you'd control for exercise—otherwise you wouldn't know if weight loss was from the diet or from people exercising more. Same principle applies here.</p>
+                    <p><strong>In our analysis:</strong> We controlled for income, density, and other factors to isolate the true effect of rural and Indigenous status independent of these other influences.</p>
+                </div>
+            </div>
+
+            <!-- FAQ Item 7 -->
+            <div class="expandable">
+                <div class="expandable-header">What is an "interaction effect"?</div>
+                <div class="expandable-content">
+                    <p>An interaction effect occurs when two variables combine in a way that their combined effect is different from adding their individual effects. For example, if rural adds 0.30 and Indigenous adds 0.26, we'd normally expect 0.56 combined. But if they interact, the combined effect might be 0.60 (amplifying) or 0.50 (dampening).</p>
+                    <p><strong>What we found:</strong> We tested whether rural and Indigenous effects interact. The test showed NO interaction—their effects are purely additive. This means a community that is both rural AND Indigenous faces a burden equal to the rural effect PLUS the Indigenous effect, with no additional amplification or reduction.</p>
+                    <p><strong>Why this matters:</strong> It simplifies policy solutions. You can address rural burden and Indigenous burden as separate issues without worrying that solutions for one will create problems for the other. The challenges are independent.</p>
+                    <p><strong>Analogy:</strong> Like adding ingredients to a recipe—some ingredients combine in unexpected ways, but ours are straightforward additions with no special interactions.</p>
+                </div>
+            </div>
+
+            <!-- FAQ Item 8 -->
+            <div class="expandable">
+                <div class="expandable-header">What is "robust" testing or "robustness"?</div>
+                <div class="expandable-content">
+                    <p>Robustness testing means checking whether your findings hold up when you change your analysis approach. It's asking: "If I do this analysis in a different way, would I reach the same conclusion?"</p>
+                    <p><strong>Examples of robustness tests we conducted:</strong></p>
+                    <ul>
+                        <li>Remove extreme outliers and re-analyze (do extreme cases drive results?)</li>
+                        <li>Use a different measurement of burden (ratio instead of percentage)</li>
+                        <li>Account for geographic clustering (do regional differences matter?)</li>
+                        <li>Use different statistical methods (do our conclusions depend on our choice of method?)</li>
+                    </ul>
+                    <p><strong>Our results:</strong> All robustness tests confirmed the same findings. This gives us confidence the results are real and not artifacts of our specific analytical choices.</p>
+                    <p><strong>Why we do this:</strong> It's like checking your math multiple ways. If you get the same answer solving a problem three different ways, you can be confident you have the right answer.</p>
+                </div>
+            </div>
+
+            <!-- FAQ Item 9 -->
+            <div class="expandable">
+                <div class="expandable-header">How do we know these aren't just random findings?</div>
+                <div class="expandable-content">
+                    <p>We verify this three ways:</p>
+                    <p><strong>1. Statistical Significance:</strong> All our main findings achieve 99.9% confidence level (p &lt; 0.001), meaning less than 0.1% chance of randomness. This is an extremely high bar.</p>
+                    <p><strong>2. Consistency Across Methods:</strong> We tested using six different statistical approaches and got the same results every time. If our findings were random, different methods would give different answers.</p>
+                    <p><strong>3. Theoretical Sense:</strong> The patterns we found make economic sense. Rural areas DO cost more to serve. Indigenous communities DO face service challenges. Income DOES affect affordability. Our findings align with economic theory and real-world knowledge.</p>
+                    <p><strong>Combined confidence:</strong> When all three approaches point to the same conclusion, we can be very confident the findings are real.</p>
+                </div>
+            </div>
+
+            <!-- FAQ Item 10 -->
+            <div class="expandable">
+                <div class="expandable-header">Why is sample size important?</div>
+                <div class="expandable-content">
+                    <p>Larger sample sizes provide more reliable results. With a small sample (say, 20 communities), random variation might make patterns look stronger or weaker than they actually are. With 415 communities, random variation "averages out," and we see the true underlying patterns.</p>
+                    <p><strong>Mathematical principle:</strong> The reliability of our estimates increases with the square root of sample size. Going from 100 to 400 communities (4x larger) makes our estimates roughly 2x more reliable.</p>
+                    <p><strong>Our sample:</strong> 415 communities across all regions and community types in Alberta provides excellent representation and highly reliable results. This is essentially a census, not a sample.</p>
+                    <p><strong>Think of it this way:</strong> If you want to know the average height of Albertans, surveying 50 people might miss important variations. Surveying 415,000 people would give you the true answer. We have the benefit of measuring nearly the entire population of interest (415 out of ~416 communities).</p>
+                </div>
+            </div>
+
+            <!-- FAQ Item 11 -->
+            <div class="expandable">
+                <div class="expandable-header">What is the difference between "correlation" and "causation"?</div>
+                <div class="expandable-content">
+                    <p><strong>Correlation:</strong> Two variables move together (e.g., rural communities tend to have higher burden). They're statistically related.</p>
+                    <p><strong>Causation:</strong> One variable causes changes in the other (e.g., being rural CAUSES higher burden). This is harder to prove and requires more evidence.</p>
+                    <p><strong>In this analysis:</strong> We found strong correlations between rural status and burden. While we can't prove causation with complete certainty (that would require experimental evidence), the economic logic is sound: rural areas have lower density, which increases per-customer infrastructure costs, which increases burden. The correlation is consistent with causal theory.</p>
+                    <p><strong>Important caveat:</strong> Our findings show that rural status is associated with higher burden, but the true causal mechanism (higher infrastructure costs) requires deeper utility-level analysis to fully understand.</p>
+                </div>
+            </div>
+
+            <!-- FAQ Item 12 -->
+            <div class="expandable">
+                <div class="expandable-header">What is logarithm transformation and why use it?</div>
+                <div class="expandable-content">
+                    <p>Logarithmic transformations convert data into a different scale for statistical analysis. We used log-transformation for population density because density ranges from 1 person per km² to over 1,200 people per km²—an enormous range. The logarithm compresses this range, making the relationship more linear and easier to analyze statistically.</p>
+                    <p><strong>Simple example:</strong> Instead of working with densities of 1, 10, 100, 1,000, we work with their log values: 0, 1, 2, 3. This creates a more even spread for statistical analysis.</p>
+                    <p><strong>Why it matters:</strong> When data is very spread out (exponential), statistical methods work better after log transformation. The relationship becomes more linear and assumptions are better satisfied.</p>
+                    <p><strong>Real-world example:</strong> Income often follows log-normal distribution (many people with moderate income, few with very high income). Log transformation makes this distribution more normal and easier to work with statistically.</p>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="card">
+            <h2>Key Concepts Explained</h2>
+
+            <h3>What is "Energy Burden"?</h3>
+            <div class="content-text">
+                <p>Energy burden is the percentage of household income spent on energy costs (in our case, electricity delivery). It's a measure of affordability. If a household earns $50,000 and spends $1,000/year on electricity, the burden is 2%. This is an important equity metric because it measures whether energy is affordable relative to income.</p>
+            </div>
+
+            <h3>What is "Energy Poverty"?</h3>
+            <div class="content-text">
+                <p>Energy poverty occurs when a household spends more than 6% of income on residential energy costs. Below this threshold, energy is considered affordable; above it, households must sacrifice other necessities (food, medications, housing) to pay energy bills. This is a recognized marker of vulnerability and hardship.</p>
+            </div>
+
+            <h3>What is "Rate Burden"?</h3>
+            <div class="content-text">
+                <p>Rate burden is the electricity delivery charge as a percentage of household income. It's distinct from total energy costs (which include supply costs) and focuses on the infrastructure/distribution component, which is the focus of this analysis.</p>
+            </div>
+
+            <h3>Why Does Population Density Matter?</h3>
+            <div class="content-text">
+                <p>Utilities have fixed costs for infrastructure (poles, wires, transformers) spread across customer base. In dense urban areas, one utility pole might serve 100 customers. In rural areas, one pole might serve 5 customers. This cost spread dramatically affects per-customer rates.</p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; Alberta Electricity Rate Equity Analysis | Understanding distribution rate impacts across 415 communities</p>
+        <p style="font-size: 0.85rem; margin-top: 1rem;">All findings subject to professional review | Data from official sources: AUC, Statistics Canada, Utility Filings</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

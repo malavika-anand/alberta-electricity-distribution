@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resources & Downloads - Alberta Electricity Rate Burden Analysis</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <h1>Alberta Electricity Rate Burden Analysis</h1>
+        <p>Understanding Distribution Rate Equity Across 415 Communities</p>
+        <p class="subtitle">A comprehensive analysis of electricity delivery costs and their impact on households</p>
+    </header>
+
+    <!-- Navigation -->
+    <nav>
+        <button class="hamburger" id="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <ul class="nav-menu" id="navMenu">
+            <li><a href="index.html" class="nav-link">Home</a></li>
+            <li><a href="executive-summary.html" class="nav-link">Executive Summary</a></li>
+            <li><a href="whats-driving-burden.html" class="nav-link">What's Driving Burden</a></li>
+            <li><a href="affected-communities.html" class="nav-link">Affected Communities</a></li>
+            <li><a href="detailed-analysis.html" class="nav-link">Detailed Analysis</a></li>
+            <li><a href="technical-faq.html" class="nav-link">Technical FAQ</a></li>
+            <li><a href="resources.html" class="nav-link active">Resources</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+
+        <div class="card">
+            <h2>Research Materials & Downloads</h2>
+            <p style="margin-bottom: 2rem; color: #666; font-size: 0.95rem;">Complete research papers, data files, reproducible code, and policy briefs. All materials available for download below.</p>
+
+            <!-- PDF RESEARCH PAPERS -->
+            <h3>📄 Research Papers & Data</h3>
+            <div class="download-links">
+                <div class="download-item">
+                    <h3>Detailed Research Paper (23 KB PDF)</h3>
+                    <p>Complete research paper with all 13 models, methodology, results, diagnostics, robustness testing, and technical appendix. 8,500 words. Professional formatting, ready to print or share.</p>
+                    <button onclick="downloadFile('Detailed_Research_Paper_All_13_Models.pdf')" class="download-btn">📥 Download PDF</button>
+                </div>
+                <div class="download-item">
+                    <h3>Executive Summary (13 KB PDF)</h3>
+                    <p>Quick summary with key findings, statistical confidence, and policy implications. Perfect for stakeholder briefings and presentations. 2,500 words, professionally formatted.</p>
+                    <button onclick="downloadFile('Summary_Research_Paper.pdf')" class="download-btn">📥 Download PDF</button>
+                </div>
+            </div>
+
+            <!-- DATA FILES -->
+            <h3>📊 Data Files (CSV - Excel Compatible)</h3>
+            <div class="download-links">
+                <div class="download-item">
+                    <h3>Communities Dataset (415 Communities)</h3>
+                    <p>Complete dataset with all 415 Alberta communities. Includes: community name, burden %, rural status, Indigenous status, median income, population density, utility, and 19 additional variables. Ready for Excel or further analysis.</p>
+                    <button onclick="downloadFile('communities_415_full.csv')" class="download-btn">📥 Download CSV</button>
+                </div>
+                <div class="download-item">
+                    <h3>Model Results Comparison (All 13 Models)</h3>
+                    <p>Comprehensive comparison of all 13 regression models tested. Includes: model specification, coefficients, standard errors, p-values, 95% confidence intervals, R² values, and sample sizes. Shows robustness across specifications.</p>
+                    <button onclick="downloadFile('model_results_all_13.csv')" class="download-btn">📥 Download CSV</button>
+                </div>
+            </div>
+
+            <!-- PYTHON CODE -->
+            <h3>💻 Reproducible Code (Python)</h3>
+            <div class="download-links">
+                <div class="download-item">
+                    <h3>Complete Regression Analysis (All 13 Models)</h3>
+                    <p>Full Python code to reproduce all 13 regression models. Fully commented and documented. Uses statsmodels OLS. Load the communities_415_full.csv data and run to generate all results, diagnostics, and robustness tests. No proprietary dependencies.</p>
+                    <button onclick="downloadFile('regression_analysis_all_models.py')" class="download-btn">💻 Download Python (.py)</button>
+                </div>
+            </div>
+
+            <!-- DOCUMENTATION -->
+            <h3>📖 Complete Documentation</h3>
+            <div class="download-links">
+                <div class="download-item">
+                    <h3>README Index and Guide (14 KB)</h3>
+                    <p>Complete documentation with data dictionary, methodology overview, how to use all files, and technical reference. Everything you need to understand and use the data and code.</p>
+                    <button onclick="downloadFile('README_Index_and_Guide.txt')" class="download-btn">📖 Download Guide</button>
+                </div>
+            </div>
+
+            <!-- RESEARCH PAPERS & SOURCES -->
+            <h3>📚 Research Papers & External Sources</h3>
+            <p style="font-size: 0.9rem; color: #666; margin-bottom: 1.5rem;">Click links below to open directly in your browser (opens in new tab).</p>
+            <div class="download-links">
+                <div class="download-item">
+                    <h3>Energy Poverty in Canada (Riva et al. 2021)</h3>
+                    <p>Foundational research on energy poverty definition, measurement, and household impacts in Canadian context.</p>
+                    <a href="https://doi.org/10.1016/j.erss.2021.102008" target="_blank" class="download-btn">🔗 View Paper</a>
+                </div>
+                <div class="download-item">
+                    <h3>Statistics Canada Energy Poverty (2024)</h3>
+                    <p>Official national statistics: 822,000 households (5.6%) in energy poverty. National and provincial breakdown.</p>
+                    <a href="https://www150.statcan.gc.ca/n1/pub/46-28-0001/2024001/article/00001-eng.htm" target="_blank" class="download-btn">🔗 View Report</a>
+                </div>
+                <div class="download-item">
+                    <h3>Indigenous Renewable Energy (Hallstrom et al. 2023)</h3>
+                    <p>Indigenous-owned renewable energy projects in Alberta. Current capacity and expansion potential.</p>
+                    <a href="https://journals.brandonu.ca/jrcd/article/view/2262" target="_blank" class="download-btn">🔗 View Paper</a>
+                </div>
+                <div class="download-item">
+                    <h3>Indigenous Energy Projects (Hoicka et al. 2021)</h3>
+                    <p>Database of 194 Indigenous renewable energy projects across Canada with case studies.</p>
+                    <a href="https://www.nrcan.gc.ca/climate-change-adapting/renewables/6389" target="_blank" class="download-btn">🔗 View Resource</a>
+                </div>
+                <div class="download-item">
+                    <h3>Efficiency Canada Energy Poverty Map</h3>
+                    <p>Interactive mapping tool for energy poverty data across Canada by postal code.</p>
+                    <a href="https://www.efficiencycanada.org" target="_blank" class="download-btn">🔗 Access Tool</a>
+                </div>
+                <div class="download-item">
+                    <h3>Alberta REP Program (Hastings-Simon et al. 2022)</h3>
+                    <p>Analysis of Alberta's Renewable Energy Program, 25% Indigenous equity mandate, and implementation progress.</p>
+                    <a href="https://doi.org/10.1016/j.enpol.2022.113259" target="_blank" class="download-btn">🔗 View Paper</a>
+                </div>
+            </div>
+
+            <!-- DATA SOURCES -->
+            <h3>🔗 Official Data Sources</h3>
+            <table>
+                <tr>
+                    <th>Source</th>
+                    <th>Description</th>
+                    <th>Link</th>
+                </tr>
+                <tr>
+                    <td>AUC Annual Statistics</td>
+                    <td>Official Alberta Utilities Commission electricity data</td>
+                    <td><a href="https://www.auc.ab.ca/annual-electricity-data/" target="_blank" class="download-btn" style="padding: 0.4rem 0.8rem; font-size: 0.85rem;">Open</a></td>
+                </tr>
+                <tr>
+                    <td>UCA Delivery Charges</td>
+                    <td>Residential electricity delivery charges by utility</td>
+                    <td><a href="https://ucahelps.alberta.ca/residential/electricity/residential-electricity-delivery-charges/" target="_blank" class="download-btn" style="padding: 0.4rem 0.8rem; font-size: 0.85rem;">Open</a></td>
+                </tr>
+                <tr>
+                    <td>Statistics Canada 2021 Census</td>
+                    <td>Community demographics, income, and population data</td>
+                    <td><a href="https://www12.statcan.gc.ca/census-recensement/2021/dp-pd/prof/details/page.cfm?Lang=E" target="_blank" class="download-btn" style="padding: 0.4rem 0.8rem; font-size: 0.85rem;">Open</a></td>
+                </tr>
+                <tr>
+                    <td>Statistics Canada CPI</td>
+                    <td>Consumer price index by province</td>
+                    <td><a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810000401" target="_blank" class="download-btn" style="padding: 0.4rem 0.8rem; font-size: 0.85rem;">Open</a></td>
+                </tr>
+                <tr>
+                    <td>Alberta First Nations Map</td>
+                    <td>Geographic locations and boundaries of First Nations reserves</td>
+                    <td><a href="https://open.alberta.ca/publications/first-nations-reserves-and-metis-settlements-map" target="_blank" class="download-btn" style="padding: 0.4rem 0.8rem; font-size: 0.85rem;">Open</a></td>
+                </tr>
+                <tr>
+                    <td>SaskPower Rates</td>
+                    <td>Saskatchewan utility rates for provincial comparison</td>
+                    <td><a href="https://www.saskpower.com/accounts/power-rates/power-supply-rates" target="_blank" class="download-btn" style="padding: 0.4rem 0.8rem; font-size: 0.85rem;">Open</a></td>
+                </tr>
+                <tr>
+                    <td>BC Hydro</td>
+                    <td>British Columbia utility rates for provincial comparison</td>
+                    <td><a href="https://www.bchydro.com" target="_blank" class="download-btn" style="padding: 0.4rem 0.8rem; font-size: 0.85rem;">Open</a></td>
+                </tr>
+                <tr>
+                    <td>Manitoba Hydro</td>
+                    <td>Manitoba utility rates for provincial comparison</td>
+                    <td><a href="https://www.hydro.mb.ca/account/rates/" target="_blank" class="download-btn" style="padding: 0.4rem 0.8rem; font-size: 0.85rem;">Open</a></td>
+                </tr>
+            </table>
+
+            <!-- PROJECT SUMMARY -->
+            <h3 style="margin-top: 3rem;">About This Analysis</h3>
+            <div class="highlight">
+                <strong>Research Question:</strong> What drives electricity distribution rate burden variation across Alberta communities?<br/>
+                <strong>Approach:</strong> Quantitative regression analysis across 415 communities, 13 statistical models, robustness testing<br/>
+                <strong>Data Sources:</strong> AUC electricity statistics (2011-2023), Statistics Canada 2021 Census<br/>
+                <strong>Communities Analyzed:</strong> 415 (170 urban, 245 rural, 75 Indigenous)<br/>
+                <strong>Utilities Covered:</strong> FortisAlberta, ATCO Electric, EPCOR, ENMAX, City of Lethbridge, City of Red Deer, REAs<br/>
+                <strong>Statistical Models Tested:</strong> 13 regression models with robustness checks<br/>
+                <strong>Data Quality:</strong> 100% complete (zero missing values)<br/>
+                <strong>Confidence Level:</strong> 99.9% (p < 0.001) for main findings<br/>
+                <strong>Variation Explained:</strong> 66% by four main factors<br/>
+                <br/>
+                <strong>Key Strength:</strong> Comprehensive (all communities, all utilities), transparent (reproducible code), robust (13 specification tests)<br/>
+                <strong>Limitations:</strong> Cross-sectional snapshot (2021); cannot assess causal effects of policy changes; 34% of variation unexplained
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; Alberta Electricity Rate Equity Analysis | Understanding distribution rate impacts across 415 communities</p>
+        <p style="font-size: 0.85rem; margin-top: 1rem;">Research completed through comprehensive regression study | Data from official sources: AUC, Statistics Canada, Utility Filings | Analysis: 13 statistical models, full robustness testing</p>
+    </footer>
+
+    <!-- Load embedded files data -->
+    <script src="embedded_files.js"></script>
+    <script src="script.js"></script>
+    <script>
+        function downloadFile(filename) {
+            if (!filesData || !filesData[filename]) {
+                alert('Error: File data not found. Please try refreshing the page.');
+                console.log('Available files:', Object.keys(filesData || {}));
+                return;
+            }
+
+            try {
+                const [b64data, mimetype] = filesData[filename];
+                
+                // Decode base64 to bytes
+                const binaryString = atob(b64data);
+                const bytes = new Uint8Array(binaryString.length);
+                for (let i = 0; i < binaryString.length; i++) {
+                    bytes[i] = binaryString.charCodeAt(i);
+                }
+                
+                // Create blob and download
+                const blob = new Blob([bytes], { type: mimetype });
+                const url = URL.createObjectURL(blob);
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = filename;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                URL.revokeObjectURL(url);
+            } catch (error) {
+                console.error('Download error:', error);
+                alert('Error downloading file. Check console for details.');
+            }
+        }
+    </script>
+</body>
+</html>

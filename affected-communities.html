@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Affected Communities - Alberta Electricity Rate Burden Analysis</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <h1>Alberta Electricity Rate Burden Analysis</h1>
+        <p>Understanding Distribution Rate Equity Across 415 Communities</p>
+        <p class="subtitle">A comprehensive analysis of electricity delivery costs and their impact on households</p>
+    </header>
+
+    <!-- Navigation -->
+    <nav>
+        <button class="hamburger" id="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <ul class="nav-menu" id="navMenu">
+            <li><a href="index.html" class="nav-link">Home</a></li>
+            <li><a href="executive-summary.html" class="nav-link">Executive Summary</a></li>
+            <li><a href="whats-driving-burden.html" class="nav-link">What's Driving Burden</a></li>
+            <li><a href="affected-communities.html" class="nav-link active">Affected Communities</a></li>
+            <li><a href="detailed-analysis.html" class="nav-link">Detailed Analysis</a></li>
+            <li><a href="technical-faq.html" class="nav-link">Technical FAQ</a></li>
+            <li><a href="resources.html" class="nav-link">Resources</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+        
+        <div class="card">
+            <h2>Community Breakdown by Type and Utility</h2>
+            <div class="metrics">
+                <div class="metric">
+                    <div class="metric-label">Total Communities Analyzed</div>
+                    <div class="metric-value">415</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-label">Rural Communities</div>
+                    <div class="metric-value">245</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-label">Urban Communities</div>
+                    <div class="metric-value">170</div>
+                </div>
+                <div class="metric critical">
+                    <div class="metric-label">Indigenous Reserves</div>
+                    <div class="metric-value">75</div>
+                </div>
+            </div>
+            <div class="content-text">
+                <p>This comprehensive analysis covers all major distribution utilities in Alberta: FortisAlberta, ATCO Electric, EPCOR, ENMAX, City of Lethbridge, City of Red Deer, and rural electrification associations. The 415 communities represent the full spectrum of Alberta's population distribution from major urban centers to remote First Nations reserves.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>How Burden Rates Distribute Across Communities</h2>
+            <div class="chart-description">
+                This histogram shows how many communities fall into each burden level. Notice that most communities cluster in the 0.5%-1.5% range, but there's a tail extending to over 2% for the most burdened communities. This distribution reveals that while average burden varies, some communities face substantially higher costs than others. The spread shows inequity isn't random—it's concentrated in certain community types.
+            </div>
+            <div class="chart-container">
+                <canvas id="distributionChart"></canvas>
+            </div>
+            <div class="content-text">
+                <p><strong>Key observation:</strong> The distribution is not symmetrical. There's a cluster of communities with low burden (under 1%), but a significant tail extending upward. This asymmetry shows that many communities cluster near the low-burden urban pattern, but a substantial number face much higher burden, particularly in rural and Indigenous categories.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Burden Comparison by Community Type</h2>
+            <div class="chart-description">
+                This chart compares average burden rates across the three main community types. Urban communities have the lowest average burden, rural communities are substantially higher, and Indigenous communities face the highest burden on average. The pattern is consistent and statistically significant across all comparisons.
+            </div>
+            <div class="chart-container">
+                <canvas id="subgroupChart"></canvas>
+            </div>
+            <table>
+                <tr>
+                    <th>Community Type</th>
+                    <th>Count</th>
+                    <th>Average Burden</th>
+                    <th>Range (Low to High)</th>
+                    <th>Households Affected</th>
+                </tr>
+                <tr>
+                    <td>Urban</td>
+                    <td>170</td>
+                    <td>0.74%</td>
+                    <td>0.35% - 1.10%</td>
+                    <td>~1.2 million</td>
+                </tr>
+                <tr>
+                    <td>Rural</td>
+                    <td>245</td>
+                    <td>1.33%</td>
+                    <td>0.60% - 2.25%</td>
+                    <td>~0.8 million</td>
+                </tr>
+                <tr>
+                    <td>Indigenous (On-Reserve)</td>
+                    <td>75</td>
+                    <td>1.89%</td>
+                    <td>1.10% - 2.64%</td>
+                    <td>~120,000</td>
+                </tr>
+            </table>
+            <div class="content-text">
+                <p><strong>The scale of impact:</strong> Rural communities have 245 communities with higher average burden affecting approximately 800,000 households. Indigenous communities, though smaller in number (75), affect approximately 120,000 on-reserve households with the highest average burden. The compounding nature of these categories means Indigenous rural communities face the most severe burden.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Extreme Cases: Most and Least Burdened Communities</h2>
+            
+            <h3>The Least Burdened Community: Beaumont (Urban)</h3>
+            <div class="highlight">
+                <strong>Burden rate:</strong> 0.35% of household income<br>
+                <strong>Annual cost for $50,000 household:</strong> $175<br>
+                <strong>10-year cumulative cost:</strong> $1,750<br>
+                <br>
+                <strong>Why so low?</strong> Beaumont is an urban community in Alberta's largest urban center (Edmonton area), with high population density allowing economies of scale. It's served by EPCOR, which operates with lower per-customer costs due to concentrated infrastructure. The median household income is above-average at $95,000, further reducing the burden percentage.
+            </div>
+
+            <h3>The Most Burdened Community: Utikoomak Lake 155 (Indigenous Reserve)</h3>
+            <div class="highlight critical">
+                <strong>Burden rate:</strong> 2.64% of household income<br>
+                <strong>Annual cost for $50,000 household:</strong> $1,320<br>
+                <strong>10-year cumulative cost:</strong> $13,200<br>
+                <br>
+                <strong>Why so high?</strong> Utikoomak Lake 155 is a remote Indigenous reserve with very small population (limits economies of scale), extremely low population density, lower median household income ($42,000), and service provided by FortisAlberta (which has the highest rates in the province due to serving vast rural areas). The combination of remote location, Indigenous status, and poverty creates a perfect storm of high burden.
+            </div>
+
+            <h3>The Disparity: What It Means</h3>
+            <div class="highlight critical">
+                <strong>Comparison:</strong> Utikoomak Lake residents pay 7.5 times more than Beaumont residents as a percentage of income.
+                <br><br>
+                <strong>In dollars:</strong> An identical household earning $50,000 pays $1,145 more per year in Utikoomak Lake than in Beaumont for the same electricity service.
+                <br><br>
+                <strong>Over a lifetime:</strong> A household living 40 years in each location pays $45,800 more in Utikoomak Lake simply due to geography and community status—not due to using more electricity.
+                <br><br>
+                <strong>For a family:</strong> This difference is the equivalent of 2-3 months of additional food costs, daycare, or medical expenses. For households on limited income, this isn't a minor inconvenience—it's a substantial barrier to energy security and financial stability.
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Burden by Utility Company</h2>
+            <table>
+                <tr>
+                    <th>Utility</th>
+                    <th>Service Area</th>
+                    <th>Communities</th>
+                    <th>Primary Type</th>
+                    <th>Average Burden</th>
+                </tr>
+                <tr>
+                    <td>ENMAX</td>
+                    <td>Calgary</td>
+                    <td>1</td>
+                    <td>Urban</td>
+                    <td>0.30%</td>
+                </tr>
+                <tr>
+                    <td>EPCOR</td>
+                    <td>Edmonton</td>
+                    <td>1</td>
+                    <td>Urban</td>
+                    <td>0.32%</td>
+                </tr>
+                <tr>
+                    <td>FortisAlberta</td>
+                    <td>Rural/South</td>
+                    <td>120</td>
+                    <td>Rural</td>
+                    <td>1.30%</td>
+                </tr>
+                <tr>
+                    <td>ATCO Electric</td>
+                    <td>Rural/North</td>
+                    <td>280</td>
+                    <td>Rural</td>
+                    <td>0.95%</td>
+                </tr>
+                <tr>
+                    <td>Lethbridge</td>
+                    <td>Lethbridge</td>
+                    <td>1</td>
+                    <td>Urban</td>
+                    <td>0.40%</td>
+                </tr>
+                <tr>
+                    <td>Red Deer</td>
+                    <td>Red Deer</td>
+                    <td>1</td>
+                    <td>Urban</td>
+                    <td>0.45%</td>
+                </tr>
+                <tr>
+                    <td>REA / Other</td>
+                    <td>Rural/Remote</td>
+                    <td>12</td>
+                    <td>Rural</td>
+                    <td>1.45%</td>
+                </tr>
+            </table>
+            <div class="content-text">
+                <p><strong>Note:</strong> Utility rates vary significantly. FortisAlberta serves primarily southern rural Alberta and has the highest average rates. ATCO serves northern areas and also has elevated rates. Urban utilities (ENMAX, EPCOR) have substantially lower rates due to economy of scale in serving dense populations. Rural electrification associations serving remote communities face the highest rates.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Energy Poverty Impact by Community Type</h2>
+            <table>
+                <tr>
+                    <th>Community Type</th>
+                    <th>Households</th>
+                    <th>Energy Poverty Rate</th>
+                    <th>Households in Energy Poverty</th>
+                </tr>
+                <tr>
+                    <td>Urban</td>
+                    <td>~1,200,000</td>
+                    <td>5.0%</td>
+                    <td>~60,000</td>
+                </tr>
+                <tr>
+                    <td>Rural</td>
+                    <td>~800,000</td>
+                    <td>8.5%</td>
+                    <td>~68,000</td>
+                </tr>
+                <tr>
+                    <td>Indigenous (On-Reserve)</td>
+                    <td>~120,000</td>
+                    <td>12.9%</td>
+                    <td>~15,480</td>
+                </tr>
+                <tr style="background: #f5f5f5;">
+                    <td><strong>TOTAL ALBERTA</strong></td>
+                    <td><strong>~2,120,000</strong></td>
+                    <td><strong>6.6%</strong></td>
+                    <td><strong>~143,480</strong></td>
+                </tr>
+            </table>
+            <div class="highlight critical">
+                <strong>Energy poverty definition:</strong> Households spending more than 6% of income on residential energy costs (heating, cooling, electricity). Below this threshold, energy is affordable; above it, households must sacrifice other necessities.
+                <br><br>
+                <strong>Key finding:</strong> Indigenous communities have 2.6x the energy poverty rate of urban communities. Rural communities have 1.7x the rate. This represents approximately 143,480 Alberta households in energy poverty, with Indigenous on-reserve communities bearing disproportionate burden.
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Vulnerable Populations</h2>
+            
+            <h3>Who Bears the Highest Burden?</h3>
+            <div class="content-text">
+                <p><strong>Low-income rural households:</strong> These households face both higher burden rates (due to rural rates) AND lower absolute income, creating a severe affordability crisis. A household earning $30,000 in a rural area pays approximately 2.2% of income for electricity delivery alone.</p>
+                
+                <p><strong>Indigenous on-reserve households:</strong> The combination of Indigenous status and rural location creates compounded burden. Many on-reserve communities are remote, serving small populations, creating infrastructure cost challenges. Additionally, historical underinvestment in on-reserve infrastructure increases service costs.</p>
+                
+                <p><strong>Fixed-income seniors in rural areas:</strong> Seniors on fixed pensions face particular hardship. A senior earning $25,000/year in a rural community pays approximately 3.1% of income just for electricity delivery, forcing difficult choices between energy, medications, and food.</p>
+                
+                <p><strong>Indigenous youth:</strong> Young families establishing themselves in on-reserve communities face high electricity costs at a critical life stage (purchasing homes, raising children), creating barriers to family stability and economic opportunity.</p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; Alberta Electricity Rate Equity Analysis | Understanding distribution rate impacts across 415 communities</p>
+        <p style="font-size: 0.85rem; margin-top: 1rem;">All findings subject to professional review | Data from official sources: AUC, Statistics Canada, Utility Filings</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

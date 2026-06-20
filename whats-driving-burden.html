@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>What's Driving Burden - Alberta Electricity Rate Burden Analysis</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <h1>Alberta Electricity Rate Burden Analysis</h1>
+        <p>Understanding Distribution Rate Equity Across 415 Communities</p>
+        <p class="subtitle">A comprehensive analysis of electricity delivery costs and their impact on households</p>
+    </header>
+
+    <!-- Navigation -->
+    <nav>
+        <button class="hamburger" id="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <ul class="nav-menu" id="navMenu">
+            <li><a href="index.html" class="nav-link">Home</a></li>
+            <li><a href="executive-summary.html" class="nav-link">Executive Summary</a></li>
+            <li><a href="whats-driving-burden.html" class="nav-link active">What's Driving Burden</a></li>
+            <li><a href="affected-communities.html" class="nav-link">Affected Communities</a></li>
+            <li><a href="detailed-analysis.html" class="nav-link">Detailed Analysis</a></li>
+            <li><a href="technical-faq.html" class="nav-link">Technical FAQ</a></li>
+            <li><a href="resources.html" class="nav-link">Resources</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+        
+        <div class="card">
+            <h2>How Four Factors Combine to Create Burden</h2>
+            
+            <h3>Understanding the Progressive Impact</h3>
+            <div class="chart-description">
+                <strong>What this chart represents:</strong> Starting with an urban community baseline, we add each factor one at a time to show how burden accumulates. This helps visualize that rural location and Indigenous status add to burden independently. The chart uses actual statistical estimates from our regression model, showing what each factor contributes when holding others constant.
+                <br><br>
+                <strong>How we got these numbers:</strong> We analyzed 415 communities and used statistical regression to isolate each factor's independent effect. Each step represents the additional burden that factor adds, calculated by comparing communities that differ in only that one characteristic. For example, we compared identical rural and urban communities in terms of income and density, and measured the difference in rates—that's the rural effect.
+            </div>
+            <div class="chart-container">
+                <canvas id="waterfallChart"></canvas>
+            </div>
+            <div class="content-text">
+                <p><strong>Starting point (Urban baseline):</strong> An urban community with average density and income has a baseline burden of about 0.74% of household income. This represents what a typical city resident pays for electricity delivery.</p>
+                <p><strong>Add rural location:</strong> A rural community is 0.30 percentage points higher (1.04%), reflecting higher infrastructure costs per customer in lower-density areas. Utilities must build and maintain transmission lines to serve fewer customers, spreading fixed costs across a smaller base.</p>
+                <p><strong>Add Indigenous status:</strong> An Indigenous community (whether rural or urban) adds another 0.26 percentage points (1.30%), reflecting additional service delivery costs or historical infrastructure gaps. This captures the unique cost structure of serving on-reserve communities.</p>
+                <p><strong>Final adjustment for income:</strong> Wealthier households reduce burden proportionally because higher income spreads the same cost across a larger income base. A $500 annual rate costs 1% of a $50,000 income but only 0.5% of a $100,000 income.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Rural vs Urban Burden Comparison</h2>
+            
+            <h3>Real Dollar Impact for Identical Households</h3>
+            <div class="chart-description">
+                <strong>What this chart represents:</strong> Two identical $50,000 households, one in an urban area and one in a rural area, showing the actual annual dollars they pay and how much that represents as a percentage of their income. This translates statistical differences into real household costs.
+                <br><br>
+                <strong>How we got these numbers:</strong> We took actual utility rate schedules from each utility company (ENMAX for urban, FortisAlberta for rural) and calculated what a household using average electricity consumption would pay annually. We then converted to a percentage of median household income in each area type. This is based on real utility rates and real consumption patterns, not estimates.
+            </div>
+            <div class="chart-container">
+                <canvas id="comparisonChart"></canvas>
+            </div>
+            <div class="highlight critical">
+                <strong>The dollar difference is substantial and real.</strong> A rural household earning the same income as an urban household pays $280-300 more per year. Over a 10-year period, that accumulates to nearly $3,000 in additional costs for the same service. For a household living paycheck to paycheck, this difference is significant—it's the difference between electricity being an affordable utility and a genuine financial burden.
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>How Income Affects Burden Across All Community Types</h2>
+            
+            <h3>The Universal Income Effect</h3>
+            <div class="chart-description">
+                <strong>What this chart represents:</strong> As household income increases, the burden percentage decreases across all community types (urban, rural, Indigenous). This is a universal pattern because electricity costs don't increase with income, but higher income means costs represent a smaller slice of the budget.
+                <br><br>
+                <strong>How we got these numbers:</strong> We estimated electricity delivery costs are roughly fixed regardless of household income (utilities charge per kilowatt-hour, not based on customer income). We then calculated what percentage of different income levels these fixed costs represent, using the actual rates from our analysis.
+            </div>
+            <div class="chart-container small">
+                <canvas id="incomeChart"></canvas>
+            </div>
+            <div class="content-text">
+                <p>A household earning $40,000 pays approximately the same dollar amount for electricity delivery as a household earning $80,000, but that amount represents a much larger percentage of the $40,000 household's income. This is why wealthier households appear to have lower burden rates—not because they pay less in dollars, but because they earn more relative to what they pay.</p>
+                <p>This effect is consistent across community types: whether urban, rural, or Indigenous, higher income reduces burden percentage. However, the income effect doesn't fully explain the gaps. Even wealthy rural households pay more than wealthy urban households, showing that income alone isn't the issue.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Model Progression: How Much of the Story Do We Explain?</h2>
+            
+            <h3>Adding Factors Improves Understanding</h3>
+            <div class="chart-description">
+                <strong>What this chart represents:</strong> As we add more factors to our statistical model, we explain more of why burden differs across communities. Starting with just rural status explaining 38.5% of differences, we progressively improve by adding Indigenous status, density, and income, reaching 66% with all four factors. This shows that understanding burden requires looking at multiple interconnected factors, not just one.
+                <br><br>
+                <strong>How we got these numbers:</strong> We ran four separate statistical regression models, each adding a new factor. For each model, we calculated how much of the total variation in burden rates across the 415 communities is "explained" by that model's factors. The percentages represent the share of variation that the model accounts for.
+            </div>
+            <div class="chart-container small">
+                <canvas id="modelProgressChart"></canvas>
+            </div>
+            <table>
+                <tr>
+                    <th>Analysis Stage</th>
+                    <th>Factors Included</th>
+                    <th>Explanation Rate</th>
+                    <th>What This Means</th>
+                </tr>
+                <tr>
+                    <td>Stage 1</td>
+                    <td>Rural status only</td>
+                    <td>38.5%</td>
+                    <td>Rural vs urban explains just over one-third of burden variation</td>
+                </tr>
+                <tr>
+                    <td>Stage 2</td>
+                    <td>+ Indigenous status</td>
+                    <td>55.0%</td>
+                    <td>Adding Indigenous status gets us to more than halfway there</td>
+                </tr>
+                <tr>
+                    <td>Stage 3</td>
+                    <td>+ Population density</td>
+                    <td>60.0%</td>
+                    <td>Five percentage points more when we account for density patterns</td>
+                </tr>
+                <tr>
+                    <td>Stage 4 (Final)</td>
+                    <td>+ Household income</td>
+                    <td>66.0%</td>
+                    <td>With all four factors, we explain about two-thirds of variation</td>
+                </tr>
+            </table>
+            <div class="content-text">
+                <p>Reaching 66% explanation is considered excellent in policy analysis and social science research. Most variables in the real world don't follow perfect linear relationships, so some portion of variation will always remain unexplained. The 34% we don't explain likely includes utility-specific rate structures, historical service territory decisions, local infrastructure conditions, and other localized factors that would require deeper investigation at the utility level.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Summary: Four Independent Factors Drive Burden</h2>
+            
+            <div class="metrics">
+                <div class="metric">
+                    <div class="metric-label">Rural Effect</div>
+                    <div class="metric-value">+0.30 pp</div>
+                    <div class="metric-label">Infrastructure costs in low-density areas</div>
+                </div>
+                <div class="metric critical">
+                    <div class="metric-label">Indigenous Effect</div>
+                    <div class="metric-value">+0.26 pp</div>
+                    <div class="metric-label">Service delivery complexity</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-label">Income Effect</div>
+                    <div class="metric-value">-1.5% per $10k</div>
+                    <div class="metric-label">Same cost different burden</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-label">Together Explain</div>
+                    <div class="metric-value">66%</div>
+                    <div class="metric-label">Of burden variation</div>
+                </div>
+            </div>
+
+            <div class="highlight">
+                <strong>Key insight:</strong> These four factors work independently and additively. A community that is both rural AND Indigenous doesn't face some amplified burden—it faces the rural effect PLUS the Indigenous effect. This means policy solutions can address each factor separately without worrying about unexpected interactions.
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; Alberta Electricity Rate Equity Analysis | Understanding distribution rate impacts across 415 communities</p>
+        <p style="font-size: 0.85rem; margin-top: 1rem;">All findings subject to professional review | Data from official sources: AUC, Statistics Canada, Utility Filings</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

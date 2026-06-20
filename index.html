@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alberta Electricity Rate Burden Analysis Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <h1>Alberta Electricity Rate Burden Analysis</h1>
+        <p>Understanding Distribution Rate Equity Across 415 Communities</p>
+        <p class="subtitle">A comprehensive analysis of electricity delivery costs and their impact on households</p>
+    </header>
+
+    <!-- Navigation -->
+    <nav>
+        <button class="hamburger" id="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <ul class="nav-menu" id="navMenu">
+            <li><a href="executive-summary.html" class="nav-link">Executive Summary</a></li>
+            <li><a href="whats-driving-burden.html" class="nav-link">What's Driving Burden</a></li>
+            <li><a href="affected-communities.html" class="nav-link">Affected Communities</a></li>
+            <li><a href="detailed-analysis.html" class="nav-link">Detailed Analysis</a></li>
+            <li><a href="technical-faq.html" class="nav-link">Technical FAQ</a></li>
+            <li><a href="resources.html" class="nav-link">Resources</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="card">
+            <h2>Welcome to the Dashboard</h2>
+            <div class="content-text">
+                <p>This interactive dashboard presents a comprehensive analysis of electricity distribution rate equity across 415 Alberta communities. Navigate using the tabs above to explore:</p>
+                <ul style="margin-left: 2rem; margin-top: 1rem;">
+                    <li><strong>Executive Summary:</strong> Key findings and project overview</li>
+                    <li><strong>What's Driving Burden:</strong> Statistical factors and their impact</li>
+                    <li><strong>Affected Communities:</strong> Geographic and demographic analysis</li>
+                    <li><strong>Detailed Analysis:</strong> Complete statistical results and robustness testing</li>
+                    <li><strong>Technical FAQ:</strong> Explanations of technical terms and methodology</li>
+                    <li><strong>Resources:</strong> Downloadable documents, data, and code</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Quick Facts</h2>
+            <div class="metrics">
+                <div class="metric">
+                    <div class="metric-label">Communities Analyzed</div>
+                    <div class="metric-value">415</div>
+                </div>
+                <div class="metric critical">
+                    <div class="metric-label">Burden Gap</div>
+                    <div class="metric-value">$280-300</div>
+                    <div class="metric-label">Annual difference (rural vs urban)</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-label">Statistical Confidence</div>
+                    <div class="metric-value">99.9%</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-label">Variation Explained</div>
+                    <div class="metric-value">66%</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; Alberta Electricity Rate Equity Analysis | Understanding distribution rate impacts across 415 communities</p>
+        <p style="font-size: 0.85rem; margin-top: 1rem;">All findings subject to professional review | Data from official sources: AUC, Statistics Canada, Utility Filings</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
